@@ -32,11 +32,18 @@ Vérifie si `.claude/studio/studiopret.txt` existe.
    - Teste chaque outil (`--version`, ou `python -c "import cv2, docx, whisper, PIL"`) avant de continuer.
 4. Crée `.claude/studio/studiopret.txt` (date et système détecté) seulement quand tout est installé.
 5. Aucun détail technique à l'écran. Si une installation échoue, dis-le simplement (« Il me manque un petit outil, je réessaie autrement... ») et essaie une autre méthode avant de demander de l'aide.
-6. **Brand Kit au départ** : si `1. BrandKit/brandkit.json` n'existe pas, ouvre automatiquement le Brand Kit en suivant `.claude/skills/brandkit/SKILL.md` (page dans Chrome) et dis : « Première étape : choisis tes couleurs et tes polices. Elles s'appliqueront à tous tes styles, y compris le Style HV. Pour les modifier plus tard, tape simplement /brandkit. »
 
 **S'il existe** : vérifie en une passe rapide que les 7 dossiers sont là, crée ceux qui manquent, sans message d'installation.
 
 **Page Choix du style (à chaque `/studiohv`)** : copie `.claude/skills/studiohv/choix-style-template.html` vers `1. BrandKit/choix-style.html` (page livrée par le studio, aucun choix de la cliente n'y est enregistré). Quand la cliente demande à voir les styles, ouvre cette page dans Chrome (`file://`).
+
+## Étape 2 bis - Créer le Brand Kit (automatique tant qu'il n'existe pas)
+
+Vérifie à **chaque** `/studiohv` si `1. BrandKit/brandkit.json` existe, que ce soit ou non le premier lancement (l'installation crée déjà `studiopret.txt`). En mode direct, la règle du mode direct s'applique.
+
+**S'il n'existe pas** : sans attendre de commande, ouvre le Brand Kit en suivant `.claude/skills/brandkit/SKILL.md` (page dans Chrome) et dis : « Première étape : crée ton Brand Kit en choisissant tes couleurs, tes polices et tes emplacements de texte. Clique ensuite sur « Sauvegarder mon Brand Kit » et écris-moi « C'est sauvegardé ». Pour le modifier plus tard, tape simplement /brandkit. » Arrête-toi là (pas d'inventaire ni de menu pour le moment). Quand elle confirme, récupère et vérifie la sauvegarde (voir le skill brandkit), puis fais les étapes 3 et 4. Si elle préfère passer, continue aux étapes 3 et 4 avec la palette HV et rappelle-lui `/creerbrandkit`.
+
+**S'il existe** : passe directement à l'étape 3, sans ouvrir le Brand Kit.
 
 ## Étape 3 - Scan du studio (lecture seule)
 
@@ -57,7 +64,8 @@ Termine toujours par ce menu :
 
 | Commande | Ce qu'elle fait |
 |---|---|
-| `/brandkit` | Choisir mes couleurs, mes polices et mes emplacements de texte |
+| `/creerbrandkit` | Créer mon Brand Kit (la première fois) |
+| `/brandkit` | Changer mes couleurs, mes polices et mes emplacements de texte |
 | `/facecam` | Monter mes vidéos face caméra |
 | `/vlog` | Monter mes vlogs |
 | `/voiceover` | Monter mes voix off |
@@ -66,4 +74,4 @@ Termine toujours par ce menu :
 | `/creerstyle` | Créer mon propre style de montage à partir de mes inspirations |
 | `/mise-a-jour` | Mettre à jour le Studio HV (sans toucher à mes fichiers) |
 
-Si `1. BrandKit/brandkit.json` n'existe pas, suggère gentiment de commencer par `/brandkit`. Termine par : « Qu'est-ce qu'on crée aujourd'hui ? »
+Si `1. BrandKit/brandkit.json` n'existe pas, suggère gentiment de commencer par `/creerbrandkit`. Termine par : « Qu'est-ce qu'on crée aujourd'hui ? »

@@ -22,7 +22,8 @@ Au tout premier lancement de `/studiohv`, si le fichier `.claude/studio/studiopr
 2. Vérifie le système (Windows ou Mac) et installe automatiquement : `ffmpeg`, `python`, `openai-whisper`, `yt-dlp`, `opencv-python`, `python-docx`, `pillow`, `numpy` et `playwright` (pour l'export final des animations).
 3. Crée ensuite `.claude/studio/studiopret.txt` (dossier technique, invisible dans l'architecture de la cliente).
 4. Affiche : « Bienvenue dans ton Studio HV ! Je prépare tes outils de montage (environ 1 minute la première fois)... »
-5. **Brand Kit au départ** : si `1. BrandKit/brandkit.json` n'existe pas, ouvre automatiquement le Brand Kit (page dans Chrome, voir `.claude/skills/brandkit/SKILL.md`) et dis : « Première étape : choisis tes couleurs et tes polices. Elles s'appliqueront à tous tes styles, y compris le Style HV. Pour les modifier plus tard, tape simplement /brandkit. »
+
+**Brand Kit au départ** (à **chaque** `/studiohv`, pas seulement au premier lancement) : tant que `1. BrandKit/brandkit.json` n'existe pas, ouvre automatiquement le Brand Kit (page dans Chrome) avant l'inventaire et le menu, sans attendre de commande; voir `.claude/skills/studiohv/SKILL.md`, étape 2 bis. `/creerbrandkit` le crée la première fois, `/brandkit` le modifie.
 
 ## 3. Détection intelligente de l'espace libre & Safezone (`0. Media/Safezone.png`)
 - Avant de placer un titre ou des sous-titres, analyse les images de la vidéo avec Python/OpenCV pour repérer la position exacte des visages.
@@ -49,6 +50,7 @@ La cliente peut glisser sa vidéo brute directement dans le chat de Claude Code 
 ## 5. Procédure de montage et validation
 Tous les formats (`/facecam`, `/vlog`, `/voiceover`, `/broll`) suivent `.claude/skills/studiohv/montage-commun.md` :
 - **Étape A** : storyboard visuel en PDF, enregistré dans `3. Storyboard/` sous le nom `<nom>-STORYBOARD.pdf` (versions suivantes `<nom>_V2-STORYBOARD.pdf`), avec des plans de 2 à 4 secondes, à valider avant tout montage final. **Mise en page figée** : la **page 1** est toujours une page de directives principales (durée, coupes, sous-titres dans la zone sûre, éléments retenus, titre proposé, ce qui n'est pas exporté, points à confirmer); ensuite **2 plans au maximum par page**, en grand, avec l'image réelle du plan **telle qu'elle sera rendue** (titre, sous-titres, emoji, Motion), jamais une maquette approximative. Les numéros de plan ne changent pas d'une version du storyboard à l'autre.
+- **Boutons après le storyboard** (demande d'Ingrid, 2026-11-27, tous les formats et tous les styles) : le lien du PDF reste écrit dans le chat, puis toujours 3 boutons : « Voir le storyboard », « J'ai des corrections », « Voir la vidéo » (aucune correction : l'aperçu animé s'ouvre dans Chrome, sans export). Procédure exacte : `montage-commun.md`, « Boutons du storyboard ».
 - **Étape B** : Version 1 exportée dans `6. Publication/` sous le nom `<nom>-FINAL.mp4` (versions suivantes `<nom>_V2-FINAL.mp4`, `<nom>_V3-FINAL.mp4`), puis proposition des 3 filtres lumière (Naturel, Éclat & Lumière, Chaud & Cinéma). Les filtres lumière sont proposés **uniquement à cette étape**, jamais dans le Brand Kit. Ouverture de la page de révision `1. BrandKit/revision.html` (lecteur vidéo + notes à la seconde près).
 - Une fois la vidéo validée, propose d'enregistrer les réglages comme style par défaut du format.
 

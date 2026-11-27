@@ -32,6 +32,13 @@ button{font:inherit;font-weight:700;border-radius:12px;padding:10px 12px;cursor:
 .son:hover{background:rgba(0,0,0,.82)}
 .son svg{width:20px;height:20px}
 .son[aria-pressed="true"]{background:var(--turq)}
+.plein{position:absolute;left:8px;bottom:8px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:10px}
+.plein:hover{background:rgba(0,0,0,.82)}
+.plein svg{width:20px;height:20px}
+.apercu:fullscreen{display:flex;align-items:center;justify-content:center;background:#000}
+.apercu:fullscreen video{width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:0;background:#000}
+.apercu:-webkit-full-screen{display:flex;align-items:center;justify-content:center;background:#000}
+.apercu:-webkit-full-screen video{width:auto;height:100%;max-width:100%;object-fit:contain;border-radius:0;background:#000}
 button:focus-visible{outline:3px solid var(--brun);outline-offset:2px}
 .achat{display:flex;justify-content:center;padding:0 16px 28px}
 .achat[hidden]{display:none}
@@ -89,6 +96,28 @@ function couperSons(sauf){
   cartes.forEach(c=>{if(c.video!==sauf)etatSon(c,false)});
 }
 
+// Plein écran : le carré en bas à gauche agrandit l'aperçu, avec le son.
+const ICONE_PLEIN='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg>';
+const enPlein=()=>document.fullscreenElement||document.webkitFullscreenElement||null;
+let agrandie=null;
+function agrandir(fiche,apercu){
+  if(enPlein()){(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  const demander=apercu.requestFullscreen||apercu.webkitRequestFullscreen;
+  if(!demander)return;
+  agrandie={fiche,apercu,sonAvant:!fiche.video.muted};
+  couperSons(fiche.video);etatSon(fiche,true);fiche.video.currentTime=0;fiche.video.play().catch(()=>{});
+  const refus=demander.call(apercu);
+  if(refus&&refus.catch)refus.catch(()=>{etatSon(fiche,agrandie?agrandie.sonAvant:false);agrandie=null});
+}
+function changementPlein(){
+  if(!agrandie)return;
+  const plein=enPlein()===agrandie.apercu,b=agrandie.apercu.querySelector('.plein');
+  b.title=plein?'Réduire la vidéo':'Agrandir la vidéo';b.setAttribute('aria-label',b.title);
+  if(!plein){etatSon(agrandie.fiche,agrandie.sonAvant);agrandie.fiche.video.play().catch(()=>{});agrandie=null}
+}
+document.addEventListener('fullscreenchange',changementPlein);
+document.addEventListener('webkitfullscreenchange',changementPlein);
+
 function choisir(style,carte){
   cartes.forEach(c=>c.carte.classList.toggle('choisie',c.carte===carte));
   const phrase='Monte ma vidéo selon le '+style.nom;
@@ -119,8 +148,12 @@ STYLES.forEach(style=>{
     zone.appendChild(el('span','badge','Disponible dans MVT Pimpé'));
   }
   const son=el('button','son');son.type='button';
-  const apercu=el('div','apercu');apercu.append(video,son);
+  const plein=el('button','plein');plein.type='button';plein.innerHTML=ICONE_PLEIN;
+  plein.title='Agrandir la vidéo';plein.setAttribute('aria-label','Agrandir la vidéo');
+  const apercu=el('div','apercu');apercu.append(video,son,plein);
   const fiche={carte,video,son,nom:style.nom};
+  plein.addEventListener('click',ev=>{ev.stopPropagation();agrandir(fiche,apercu)});
+  apercu.addEventListener('click',ev=>{if(enPlein()===apercu)ev.stopPropagation()});   // en plein écran, un clic ne choisit pas le style
   son.addEventListener('click',ev=>{
     ev.stopPropagation();
     if(video.muted){
