@@ -1,0 +1,241 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Crée ton Brand Kit - Montage VIDÉO TURBO</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Inter:ital,wght@0,400;0,700;1,400;1,700&family=Playfair+Display:ital,wght@0,400;0,700;1,400;1,700&family=Montserrat:ital,wght@0,400;0,700;1,400;1,700&family=Poppins:ital,wght@0,400;0,700;1,400;1,700&family=Lora:ital,wght@0,400;0,700;1,400;1,700&family=Raleway:ital,wght@0,400;0,700;1,400;1,700&family=Cormorant+Garamond:ital,wght@0,400;0,700;1,400;1,700&family=Nunito:ital,wght@0,400;0,700;1,400;1,700&family=Dancing+Script:wght@400;700&family=Bebas+Neue&family=Oswald:wght@400;700&family=Quicksand:wght@400;700&family=Great+Vibes&family=Abril+Fatface&family=DM+Serif+Display&family=Pacifico&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#000;--brun:#a66932;--sable:#f2e0ca;--creme:#f5f0e4;--turq:#0097b2;--turq2:#29bfd4;--bord:#f3eadc}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Quicksand',system-ui,sans-serif;color:var(--ink);background:linear-gradient(160deg,var(--creme),var(--sable));min-height:100vh}
+.barre{position:sticky;top:0;z-index:50;background:var(--brun);color:#fff;padding:14px 22px;box-shadow:0 3px 10px rgba(0,0,0,.18);font-family:"Poppins",system-ui,sans-serif}
+.barre h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.06em;color:#fff}
+.barre p{margin:2px 0 0;font-size:13px;color:var(--sable)}
+main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:26px;padding:20px 5vw 60px;align-items:start}
+@media(max-width:900px){main{grid-template-columns:1fr}.phoneWrap{position:static!important}}
+section{background:#fff;border-radius:20px;padding:18px 20px;margin-bottom:18px;box-shadow:0 6px 22px rgba(120,80,30,.12)}
+h2{margin:0 0 12px;font-size:1.1rem;color:var(--brun)}
+.sub{font-size:.85rem;opacity:.75;margin:-6px 0 10px}
+.themes{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:10px;margin-bottom:14px}
+.theme{border:2px solid var(--bord);border-radius:14px;padding:10px;cursor:pointer;background:#fff;text-align:center;font:inherit;color:inherit}
+.theme.on{border-color:var(--turq)}
+.sw{display:flex;height:26px;border-radius:8px;overflow:hidden;margin-bottom:6px;box-shadow:0 0 0 1px #e8dcc8}
+.sw i{flex:1}
+.colors{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.col label{display:block;font-weight:700;margin-bottom:6px}
+.crow{display:flex;gap:6px;align-items:center}
+.crow input[type=color]{width:46px;height:42px;border:none;border-radius:10px;padding:0;background:none;cursor:pointer;flex:none}
+.crow input[type=text]{width:100%;min-width:0;padding:9px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;text-transform:uppercase}
+.pip{flex:none;border:2px solid var(--turq);color:var(--turq);background:#fff;border-radius:10px;height:42px;width:42px;cursor:pointer;display:flex;align-items:center;justify-content:center;padding:0}
+.pip:hover{background:var(--turq);color:#fff}
+.pip svg{width:22px;height:22px;fill:currentColor}
+.quick{display:flex;gap:6px;margin-top:6px}
+.quick button{width:20px;height:20px;border-radius:50%;border:none;box-shadow:0 0 0 1.5px #d9cdb8;cursor:pointer;padding:0}
+.lv{border:2px solid var(--bord);border-radius:16px;padding:12px 14px;margin-bottom:12px}
+.lv>b{display:block;margin-bottom:8px;color:var(--brun)}
+.g3{display:grid;grid-template-columns:1.4fr 1fr 1fr;gap:8px}
+.g2{display:grid;grid-template-columns:1fr auto;gap:14px;margin-top:10px;align-items:end}
+@media(max-width:700px){.g3,.g2{grid-template-columns:1fr}}
+.small{font-size:.78rem;opacity:.7;margin-bottom:4px}
+.bgbox{margin-top:12px;border-top:1px dashed var(--bord);padding-top:10px}
+.tgl{display:flex;gap:8px;align-items:center;font-weight:700;cursor:pointer}
+.tgl input{accent-color:var(--turq);width:18px;height:18px}
+.bgopts{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:10px}
+@media(max-width:700px){.bgopts{grid-template-columns:1fr}}
+.bgopts.off{opacity:.4;pointer-events:none}
+.rad{display:flex;align-items:center;gap:10px}
+.rad input[type=range]{flex:1;accent-color:var(--turq)}
+.rad span{font-size:.78rem;opacity:.7;white-space:nowrap}
+.rad output{min-width:34px;text-align:right;font-variant-numeric:tabular-nums;font-weight:700;color:var(--turq)}
+.pos{display:flex;gap:6px}
+.pos button{border:2px solid var(--bord);background:#fff;border-radius:12px;padding:6px 8px;cursor:pointer;font:inherit;font-size:.78rem;display:flex;flex-direction:column;align-items:center;gap:3px;color:inherit}
+.pos button.on{border-color:var(--turq);color:var(--turq)}
+.pos svg{width:22px;height:34px}
+select{padding:9px;border:1.5px solid var(--bord);border-radius:10px;font:inherit;background:#fff;width:100%}
+button.btn,label.btn{display:inline-block;background:var(--brun);color:#fff;border:none;border-radius:999px;padding:11px 20px;font:inherit;font-weight:700;cursor:pointer}
+button.btn:hover{background:var(--turq)}
+button.btn.alt,label.btn.alt{background:#fff;color:var(--turq);border:2px solid var(--turq)}
+button.btn.sm,label.btn.sm{padding:7px 14px;font-size:.85rem}
+.actions{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+#msg{font-weight:700;color:var(--turq)}
+.phoneWrap{position:sticky;top:92px;display:flex;justify-content:center}
+.phone{width:300px;aspect-ratio:9/19.5;border-radius:38px;border:10px solid #2b2328;background:#fff;overflow:hidden;position:relative;box-shadow:0 18px 40px rgba(60,40,20,.35)}
+.screen{position:absolute;inset:0;overflow:hidden;background:#fff}
+#portrait{position:absolute;top:25.4%;left:50%;transform:translateX(-50%);height:52%}
+.stack{position:absolute;left:8%;right:8%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;line-height:1.1}
+#zH{top:17%;height:9.4%}
+#zC{top:39.5%;height:12%}
+#zB{top:52%;height:22%;right:18%}
+#t1{font-size:26px}#t2{font-size:17px}#t3{font-size:18px}#t4{font-size:11px}
+.zones{position:absolute;inset:0;pointer-events:none;display:none}
+.zones.on{display:block}
+.z{position:absolute;background:repeating-linear-gradient(45deg,rgba(166,105,50,.55) 0 6px,rgba(166,105,50,.38) 6px 12px);color:#fff;font-size:8px;font-weight:700;display:flex;align-items:center;justify-content:center;text-align:center;line-height:1.1}
+.z.v{writing-mode:vertical-rl}
+.sousz{position:absolute;left:8%;right:18%;top:52%;height:22%;border:2px dashed var(--turq);border-radius:6px}
+.sousz em{position:absolute;top:-1px;left:4px;font-size:8px;font-style:normal;font-weight:700;background:var(--turq);color:#fff;padding:1px 5px;border-radius:0 0 5px 5px}
+.notch{position:absolute;top:5px;left:50%;transform:translateX(-50%);width:76px;height:16px;border-radius:12px;background:#2b2328;z-index:5}
+.hint{font-size:.8rem;opacity:.75;text-align:center;margin-top:8px;max-width:300px}
+.tog{display:flex;gap:8px;align-items:center;justify-content:center;margin-top:10px;font-weight:700;cursor:pointer}
+</style>
+</head>
+<body>
+<header class="barre">
+  <h1>Bienvenue dans Montage VIDÉO TURBO (MVT)</h1>
+  <p>Crée ton Brand Kit</p>
+</header>
+<main>
+<div>
+  <section><h2>1. Choisis tes 3 couleurs</h2>
+    <p class="sub">Pas encore de marque ? Pars d'une idée de palette, puis ajuste. La pipette te permet de prélever une couleur n'importe où sur ton écran.</p>
+    <div class="themes" id="themes"></div>
+    <div class="colors" id="colors"></div></section>
+
+  <section><h2>2. Tes textes</h2>
+    <p class="sub">Pour chaque niveau : police, casse, style, couleur et emplacement. Erika vérifie toujours la zone sûre Facebook et les visages avant de placer un texte, et le déplace au besoin.</p>
+    <div id="levels"></div>
+    <div class="actions" style="margin-top:6px">
+      <label class="btn alt sm">Importer ma police (.ttf / .otf)<input type="file" id="fontFile" accept=".ttf,.otf" hidden></label>
+      <span id="customList" style="font-size:.85rem"></span>
+    </div></section>
+
+  <section><div class="actions">
+    <button class="btn" id="save">Sauvegarder mon Brand Kit</button>
+    <label class="btn alt">Charger mon Brand Kit<input type="file" id="load" accept=".json" hidden></label>
+    <span id="msg"></span>
+  </div></section>
+</div>
+
+<div class="phoneWrap"><div>
+  <div class="phone"><div class="notch"></div>
+    <div class="screen">
+      <img id="portrait" src="../0. Media/Erika.png" alt="" onerror="this.style.display='none'">
+      <div class="stack" id="zH"></div>
+      <div class="stack" id="zC"></div>
+      <div class="stack" id="zB"></div>
+      <div class="zones on" id="zones">
+        <div class="z" style="left:0;top:0;right:0;height:16.9%">Bordure</div>
+        <div class="z" style="left:0;right:3.5%;top:35.4%;height:2.2%">Niveau des yeux</div>
+        <div class="z v" style="left:0;top:16.9%;width:3.8%;height:18.5%"></div>
+        <div class="z v" style="left:0;top:37.6%;width:3.8%;height:41.5%"></div>
+        <div class="z v" style="right:0;top:16.9%;width:3.5%;height:35.7%"></div>
+        <div class="z v" style="left:82.5%;right:0;top:52.6%;height:26.5%">Aime, partage...</div>
+        <div class="z" style="left:0;right:0;top:79.1%;bottom:0">La description</div>
+        <div class="sousz"><em>Zone sous-titres</em></div>
+      </div>
+    </div>
+  </div>
+  <label class="tog"><input type="checkbox" id="zoneTog" checked> Afficher la zone sûre</label>
+  <div class="hint">Les zones hachurées sont interdites au texte. Le cadre pointillé turquoise est la zone des sous-titres. L'aperçu est illustratif : si un visage se trouve sous un texte, Erika déplace le texte.</div>
+</div></div>
+</main>
+
+<script>
+const THEMES=[
+ {n:"Haute Visibilité",p:"#a66932",s:"#f2e0ca",a:"#0097b2"},
+ {n:"Cerise & Lime",p:"#511330",s:"#bbe7d8",a:"#fff6ea"},
+ {n:"Magie florale",p:"#a7653a",s:"#80b4cc",a:"#f2eced"},
+ {n:"Petite bourgogne",p:"#440e30",s:"#7e144a",a:"#cc9794"}];
+const FONTS=["Instrument Serif","Inter","Playfair Display","Montserrat","Poppins","Lora","Dancing Script","Raleway","Cormorant Garamond","Bebas Neue","Oswald","Quicksand","Great Vibes","Abril Fatface","DM Serif Display","Nunito","Pacifico"];
+const LEVELS=[["titre1","Titre Ligne 1","t1","Ton titre"],["titre2","Titre Ligne 2","t2","Ligne deux"],["sousTitres","Sous-titres","t3","Tes sous-titres ressortent ici"],["texte","Texte divers","t4","Texte divers"]];
+const STYLES=[["normal","Normal"],["gras","Gras"],["italique","Italique"],["gras-italique","Gras italique"]];
+const CASSES=[["normal","Normal"],["majuscules","MAJUSCULES"],["minuscules","minuscules"]];
+const POS=[["haut","Haut"],["centre","Centre"],["bas","Bas"]];
+const PIP='<svg viewBox="0 0 24 24"><path d="M20.71 5.63l-2.34-2.34a1 1 0 0 0-1.41 0l-3.12 3.12-1.93-1.91-1.41 1.41 1.42 1.42L3 16.25V21h4.75l8.92-8.92 1.42 1.42 1.41-1.41-1.92-1.92 3.12-3.12a1 1 0 0 0 .01-1.42zM6.92 19L5 17.08l8.06-8.06 1.92 1.92L6.92 19z"/></svg>';
+const $=id=>document.getElementById(id);
+let S={version:3,theme:"Haute Visibilité",couleurs:{principale:"#a66932",secondaire:"#f2e0ca",accent:"#0097b2"},
+ polices:{
+  titre1:{famille:"Playfair Display",style:"gras",casse:"normal",couleur:"#a66932",position:"haut",fond:{actif:false,couleur:"#f2e0ca",rayon:30}},
+  titre2:{famille:"Montserrat",style:"normal",casse:"normal",couleur:"#000000",position:"haut",fond:{actif:false,couleur:"#f2e0ca",rayon:30}},
+  sousTitres:{famille:"Poppins",style:"gras",casse:"normal",couleur:"#0097b2",position:"bas"},
+  texte:{famille:"Lora",style:"normal",casse:"normal",couleur:"#000000",position:"bas"}},
+ policesPerso:[]};
+function merge(o){
+ if(!o||typeof o!=="object")return;
+ if(o.theme)S.theme=o.theme; if(o.couleurs)S.couleurs=Object.assign(S.couleurs,o.couleurs);
+ if(o.polices)LEVELS.forEach(([k])=>{if(o.polices[k])S.polices[k]=Object.assign(S.polices[k],o.polices[k])});
+ if(Array.isArray(o.policesPerso))S.policesPerso=o.policesPerso;
+}
+try{const k=localStorage.getItem("hv-brandkit-v4");if(k)merge(JSON.parse(k))}catch(e){}
+
+function say(t){$("msg").textContent=t;setTimeout(()=>{if($("msg").textContent===t)$("msg").textContent=""},4500)}
+function registerCustom(f){try{document.fonts.add(new FontFace(f.nom,`url(${f.data})`))}catch(e){}}
+function allFonts(){return FONTS.concat(S.policesPerso.map(f=>f.nom).filter(n=>!FONTS.includes(n)))}
+
+// Rangée couleur : nuancier + code HEX + pipette
+function colorRow(value,onset,quick){
+ const w=document.createElement("div");
+ w.innerHTML=`<div class="crow"><input type="color" value="${value}"><input type="text" maxlength="7" value="${value.toUpperCase()}"><button type="button" class="pip" title="Pipette : prélever une couleur à l'écran">${PIP}</button></div>`;
+ const c=w.querySelector("input[type=color]"),t=w.querySelector("input[type=text]"),p=w.querySelector(".pip");
+ const set=v=>{c.value=v;t.value=v.toUpperCase();onset(v)};
+ c.oninput=()=>set(c.value);
+ t.oninput=()=>{let v=t.value.trim();if(v[0]!=="#")v="#"+v;if(/^#[0-9a-f]{6}$/i.test(v)){c.value=v.toLowerCase();onset(v.toLowerCase())}};
+ p.onclick=async()=>{if(window.EyeDropper){try{const r=await new EyeDropper().open();set(r.sRGBHex)}catch(e){}}else{c.click()}};
+ if(quick){const q=document.createElement("div");q.className="quick";
+  [S.couleurs.principale,S.couleurs.secondaire,S.couleurs.accent,"#000000","#ffffff"].forEach(v=>{const b=document.createElement("button");b.type="button";b.style.background=v;b.title=v.toUpperCase();b.onclick=()=>set(v);q.appendChild(b)});
+  w.appendChild(q)}
+ return w}
+function posIcon(p){const y={haut:4,centre:14,bas:25}[p];return `<svg viewBox="0 0 22 34"><rect x="1" y="1" width="20" height="32" rx="4" fill="none" stroke="currentColor" stroke-width="1.5"/><rect x="5" y="${y}" width="12" height="5" rx="2" fill="currentColor"/></svg>`}
+
+function build(){
+ $("themes").innerHTML="";THEMES.forEach(t=>{const b=document.createElement("button");b.className="theme"+(S.theme===t.n?" on":"");
+  b.innerHTML=`<div class="sw"><i style="background:${t.p}"></i><i style="background:${t.s}"></i><i style="background:${t.a}"></i></div>${t.n}`;
+  b.onclick=()=>{S.theme=t.n;S.couleurs={principale:t.p,secondaire:t.s,accent:t.a};build()};$("themes").appendChild(b)});
+ $("colors").innerHTML="";[["principale","Principale"],["secondaire","Secondaire"],["accent","Accent"]].forEach(([k,l])=>{
+  const d=document.createElement("div");d.className="col";d.innerHTML=`<label>${l}</label>`;
+  d.appendChild(colorRow(S.couleurs[k],v=>{S.couleurs[k]=v;S.theme="Sur mesure";paint()}));$("colors").appendChild(d)});
+ $("levels").innerHTML="";LEVELS.forEach(([k,l])=>{
+  const P=S.polices[k],box=document.createElement("div");box.className="lv";
+  const opt=(arr,v)=>arr.map(([a,b])=>`<option value="${a}" ${a===v?"selected":""}>${b}</option>`).join("");
+  box.innerHTML=`<b>${l}</b><div class="g3"><select>${allFonts().map(f=>`<option ${f===P.famille?"selected":""}>${f}</option>`).join("")}</select><select>${opt(CASSES,P.casse)}</select><select>${opt(STYLES,P.style)}</select></div><div class="g2"><div class="cc"><div class="small">Couleur</div></div><div><div class="small">Emplacement</div><div class="pos"></div></div></div>`;
+  const [a,b,c]=box.querySelectorAll("select");
+  a.onchange=()=>{P.famille=a.value;paint()};b.onchange=()=>{P.casse=b.value;paint()};c.onchange=()=>{P.style=c.value;paint()};
+  box.querySelector(".cc").appendChild(colorRow(P.couleur,v=>{P.couleur=v;paint()},true));
+  if(P.fond){ // arrière-plan du titre (lignes 1 et 2)
+   const F=P.fond,bg=document.createElement("div");bg.className="bgbox";
+   bg.innerHTML=`<label class="tgl"><input type="checkbox" ${F.actif?"checked":""}> Ajouter un arrière-plan derrière ce titre</label><div class="bgopts ${F.actif?"":"off"}"><div class="bc"><div class="small">Couleur de l'arrière-plan</div></div><div><div class="small">Coins</div><div class="rad"><span>Carrés</span><input type="range" min="0" max="100" value="${F.rayon}"><span>Arrondis</span><output>${F.rayon}</output></div></div></div>`;
+   const cb=bg.querySelector("input[type=checkbox]"),opts=bg.querySelector(".bgopts"),rg=bg.querySelector("input[type=range]"),out=bg.querySelector("output");
+   cb.onchange=()=>{F.actif=cb.checked;opts.classList.toggle("off",!F.actif);paint()};
+   rg.oninput=()=>{F.rayon=+rg.value;out.textContent=rg.value;paint()};
+   bg.querySelector(".bc").appendChild(colorRow(F.couleur,v=>{F.couleur=v;paint()},true));
+   box.appendChild(bg)}
+  const pos=box.querySelector(".pos");POS.forEach(([v,n])=>{const bt=document.createElement("button");bt.type="button";bt.className=P.position===v?"on":"";
+   bt.innerHTML=posIcon(v)+n;bt.onclick=()=>{P.position=v;pos.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===bt));paint()};pos.appendChild(bt)});
+  $("levels").appendChild(box)});
+ $("customList").textContent=S.policesPerso.length?"Mes polices : "+S.policesPerso.map(f=>f.nom).join(", "):"";
+ paint();
+}
+function paint(){
+ LEVELS.forEach(([k,l,id,txt])=>{
+  let e=$(id);if(!e){e=document.createElement("div");e.id=id;e.textContent=txt}
+  const P=S.polices[k];
+  e.style.fontFamily=`'${P.famille}', sans-serif`;e.style.fontWeight=P.style.includes("gras")?700:400;
+  e.style.fontStyle=P.style.includes("italique")?"italic":"normal";e.style.color=P.couleur;
+  e.style.textTransform=P.casse==="majuscules"?"uppercase":P.casse==="minuscules"?"lowercase":"none";
+  $({haut:"zH",centre:"zC",bas:"zB"}[P.position]||"zH").appendChild(e);
+  if(P.fond&&P.fond.actif){e.style.background=P.fond.couleur;e.style.padding="4px 12px";
+   e.style.borderRadius=(P.fond.rayon/100*(e.offsetHeight/2))+"px"}
+  else{e.style.background="none";e.style.padding="0";e.style.borderRadius="0"}});
+ document.querySelectorAll(".theme").forEach((b,i)=>b.classList.toggle("on",THEMES[i].n===S.theme));
+ try{localStorage.setItem("hv-brandkit-v4",JSON.stringify(S))}catch(e){}
+}
+$("zoneTog").onchange=e=>$("zones").classList.toggle("on",e.target.checked);
+$("fontFile").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();rd.onload=()=>{
+  const nom=f.name.replace(/\.(ttf|otf)$/i,"").replace(/[^\w\- ]/g,"");const o={nom,fichier:f.name,data:rd.result};
+  S.policesPerso=S.policesPerso.filter(x=>x.nom!==nom).concat(o);registerCustom(o);S.polices.titre1.famille=nom;build();say("Police ajoutée : "+nom)};rd.readAsDataURL(f)};
+$("load").onchange=e=>{const f=e.target.files[0];if(!f)return;const rd=new FileReader();
+ rd.onload=()=>{try{merge(JSON.parse(rd.result));S.policesPerso.forEach(registerCustom);build();say("Brand Kit chargé")}catch(x){say("Ce fichier n'est pas un Brand Kit valide.")}};rd.readAsText(f)};
+$("save").onclick=async()=>{
+ const txt=JSON.stringify(S,null,2);
+ try{ if(window.showSaveFilePicker){
+   const h=await showSaveFilePicker({suggestedName:"brandkit.json",types:[{description:"Brand Kit",accept:{"application/json":[".json"]}}]});
+   const w=await h.createWritable();await w.write(txt);await w.close();say("Brand Kit sauvegardé");return}}
+ catch(e){if(e&&e.name==="AbortError")return}
+ const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([txt],{type:"application/json"}));a.download="brandkit.json";a.click();
+ say("Fichier brandkit.json téléchargé. Dis-le à Erika !");
+};
+S.policesPerso.forEach(registerCustom);build();
+</script>
+</body>
+</html>

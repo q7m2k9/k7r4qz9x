@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Choix du style</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;700&family=Quicksand:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--brun:#a66932;--sable:#f2e0ca;--creme:#f5f0e4;--turq:#0097b2;--turq2:#29bfd4;--bord:#f3eadc}
+*{box-sizing:border-box}
+body{margin:0;font-family:'Quicksand',system-ui,sans-serif;color:#000;background:linear-gradient(160deg,var(--creme),var(--sable));background-attachment:fixed;min-height:100vh}
+.barre{position:sticky;top:0;z-index:50;background:var(--brun);color:#fff;padding:14px 22px;box-shadow:0 3px 10px rgba(0,0,0,.18);font-family:"Poppins",system-ui,sans-serif}
+.barre h1{margin:0;font-size:20px;font-weight:700;letter-spacing:.06em;color:#fff}
+.barre p{margin:2px 0 0;font-size:13px;color:var(--sable)}
+main{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px;max-width:1280px;margin:0 auto;padding:24px 16px}
+@media(max-width:980px){main{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:540px){main{grid-template-columns:minmax(0,340px);justify-content:center}}
+.carte{display:flex;flex-direction:column;background:#fff;border:3px solid transparent;border-radius:20px;padding:12px;box-shadow:0 6px 22px rgba(120,80,30,.14);transition:border-color .15s,transform .15s}
+.carte.libre{cursor:pointer}
+.carte.libre:hover{transform:translateY(-3px);border-color:var(--turq2)}
+.carte.choisie{border-color:var(--turq)}
+video{width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:var(--sable);display:block}
+h2{margin:12px 0 0;font-size:1.15rem;color:var(--brun);text-align:center}
+.accroche{margin:2px 0 0;font-size:.92rem;font-weight:500;line-height:1.35;text-align:center}
+.zone{min-height:58px;display:flex;align-items:center;justify-content:center;margin:6px 0 10px}
+.badge{background:var(--sable);border-radius:12px;padding:7px 12px;font-size:.8rem;font-weight:700;text-align:center;line-height:1.3}
+button{font:inherit;font-weight:700;border-radius:12px;padding:10px 12px;cursor:pointer;width:100%}
+.choisir{background:var(--turq);color:#fff;border:2px solid var(--turq)}
+.apercu{position:relative}
+.son{position:absolute;right:8px;bottom:8px;width:36px;height:36px;padding:0;display:flex;align-items:center;justify-content:center;background:rgba(0,0,0,.65);color:#fff;border:none;border-radius:50%}
+.son:hover{background:rgba(0,0,0,.82)}
+.son svg{width:20px;height:20px}
+.son[aria-pressed="true"]{background:var(--turq)}
+button:focus-visible{outline:3px solid var(--brun);outline-offset:2px}
+.achat{display:flex;justify-content:center;padding:0 16px 28px}
+.achat[hidden]{display:none}
+.achat button{width:auto;background:var(--brun);color:#fff;border:none;border-radius:999px;padding:16px 38px;font-size:1.15rem;box-shadow:0 10px 24px rgba(166,105,50,.35);transition:background .15s,transform .15s}
+.achat button:hover{background:var(--turq);transform:translateY(-2px)}
+#message{max-width:760px;margin:0 auto 40px;padding:14px 18px;background:var(--turq);color:#fff;border-radius:14px;text-align:center}
+#message[hidden]{display:none}
+#message.flash{animation:flash 1s ease-in-out 3}
+@keyframes flash{50%{opacity:.35}}
+#message code{display:block;margin-top:8px;background:#fff;color:#000;border-radius:8px;padding:8px;font:inherit;font-weight:700;user-select:all}
+</style>
+</head>
+<body>
+<header class="barre">
+  <h1>Bienvenue dans Montage VIDÉO TURBO (MVT)</h1>
+  <p>Choisis le style souhaité pour ta vidéo</p>
+</header>
+<main id="cartes"></main>
+<div class="achat" id="achat" hidden><button type="button" id="debloquer">Je débloque tous les styles</button></div>
+<div id="message" role="status" hidden></div>
+
+<!-- Lien de la page de paiement de MVT Pimpé (à remplir par Ingrid).
+     Colle l'adresse https://... entre les guillemets : ce fichier .html est livré aux clientes par /mise-a-jour. -->
+<script>
+window.HV_LIEN_PIMPE="https://pesesurplay.thrivecart.com/mvt-pimpe-post-mvt/";
+</script>
+<!-- Créé par /mise-a-jour-pimpe : MVT Pimpé, tous les styles débloqués. Absent par défaut. -->
+<script src="../.claude/skills/effet/bump/active.js" onerror="this.remove()"></script>
+<script>
+const STYLES=[
+  {nom:'Style HV',phrase:'Accrocheur dès la 1re seconde',fichier:'stylehv',vip:false},
+  {nom:'Style Minimaliste',phrase:'Simple, sobre et épuré',fichier:'styleminimaliste',vip:true},
+  {nom:'Style Bold',phrase:'Gros textes, haute énergie',fichier:'stylebold',vip:true},
+  {nom:'Style Visuel',phrase:'100 % illustré, sans caméra',fichier:'stylevisuel',vip:true}
+];
+const VIP=window.HV_STYLES_VIP===true;
+const zoneCartes=document.getElementById('cartes'),message=document.getElementById('message');
+const cartes=[];
+
+function el(balise,classe,texte){const e=document.createElement(balise);if(classe)e.className=classe;if(texte)e.textContent=texte;return e}
+
+const HP='<svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M11 5 6 9H3v6h3l5 4z" fill="currentColor"/>';
+const ICONE_MUET=HP+'<path d="m16 9 5 6M21 9l-5 6"/></svg>';
+const ICONE_SON=HP+'<path d="M15.5 8.5a5 5 0 0 1 0 7M18.5 5.5a9 9 0 0 1 0 13"/></svg>';
+
+function etatSon(c,actif){
+  c.video.muted=!actif;
+  c.son.innerHTML=actif?ICONE_SON:ICONE_MUET;
+  const texte=(actif?'Couper le son du ':'Écouter le son du ')+c.nom;
+  c.son.setAttribute('aria-label',texte);c.son.title=actif?'Couper le son':'Écouter le son';
+  c.son.setAttribute('aria-pressed',String(actif));
+}
+
+function couperSons(sauf){
+  cartes.forEach(c=>{if(c.video!==sauf)etatSon(c,false)});
+}
+
+function choisir(style,carte){
+  cartes.forEach(c=>c.carte.classList.toggle('choisie',c.carte===carte));
+  const phrase='Monte ma vidéo selon le '+style.nom;
+  const afficher=copie=>{
+    message.textContent=copie?style.nom+' choisi. La phrase est copiée : colle-la dans le chat avec ta vidéo.':style.nom+' choisi. Copie cette phrase et colle-la dans le chat avec ta vidéo.';
+    message.appendChild(el('code','',phrase));
+    message.hidden=false;
+    message.classList.remove('flash');void message.offsetWidth;message.classList.add('flash');
+    message.scrollIntoView({behavior:'smooth',block:'nearest'});
+  };
+  const secours=()=>{const t=el('textarea');t.value=phrase;document.body.appendChild(t);t.select();let ok=false;try{ok=document.execCommand('copy')}catch(e){}t.remove();afficher(ok)};
+  if(navigator.clipboard)navigator.clipboard.writeText(phrase).then(()=>afficher(true),secours);else secours();
+}
+
+STYLES.forEach(style=>{
+  const libre=!style.vip||VIP;
+  const carte=el('article','carte'+(libre?' libre':''));
+  const video=el('video');
+  video.src='../0.%20Media/'+style.fichier+'.mp4';
+  video.autoplay=true;video.loop=true;video.muted=true;video.defaultMuted=true;video.playsInline=true;
+  video.setAttribute('autoplay','');video.setAttribute('loop','');video.setAttribute('muted','');video.setAttribute('playsinline','');
+  video.setAttribute('aria-label','Aperçu du '+style.nom);
+  const zone=el('div','zone');
+  if(libre){
+    const b=el('button','choisir','Choisir ce style');b.type='button';zone.appendChild(b);
+    carte.addEventListener('click',()=>choisir(style,carte));
+  }else{
+    zone.appendChild(el('span','badge','Disponible dans MVT Pimpé'));
+  }
+  const son=el('button','son');son.type='button';
+  const apercu=el('div','apercu');apercu.append(video,son);
+  const fiche={carte,video,son,nom:style.nom};
+  son.addEventListener('click',ev=>{
+    ev.stopPropagation();
+    if(video.muted){
+      couperSons(video);etatSon(fiche,true);video.currentTime=0;video.play();
+    }else couperSons(null);
+  });
+  carte.append(apercu,el('h2','',style.nom),el('p','accroche',style.phrase),zone);
+  zoneCartes.appendChild(carte);
+  cartes.push(fiche);
+  etatSon(fiche,false);
+  video.play().catch(()=>{});
+});
+
+// Bouton d'achat : seulement pour MVT régulier.
+document.getElementById('achat').hidden=VIP;
+document.getElementById('debloquer').addEventListener('click',()=>{
+  const lien=String(window.HV_LIEN_PIMPE||'').trim();
+  if(/^https:\/\//i.test(lien)){window.open(lien,'_blank','noopener');return}
+  message.textContent="La page d'achat s'en vient très bientôt.";message.hidden=false;
+  message.classList.remove('flash');void message.offsetWidth;message.classList.add('flash');
+  message.scrollIntoView({behavior:'smooth',block:'nearest'});
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,297 @@
+{
+  "nom": "Style HV",
+  "version": 28,
+  "description": "Modèle officiel du Studio HV, relevé image par image sur Style HV 1.mp4 (titre, éléments Motion Design, cartes de section) et Style HV 2.mp4 (contour des lettres brun foncé), avec l'ADN visuel commun aux deux vidéos.",
+  "sources": {
+    "HV1": "2. Inspirations/Style HV 1.mp4 (1080x1920, 30 i/s, 98 s)",
+    "HV2": "2. Inspirations/Style HV 2.mp4 (720x1280, 30 i/s, 93 s)",
+    "methode": "Images extraites avec FFmpeg (1 image sur 2 s, puis 10 images/s sur les animations), changements de scène mesurés, couleurs échantillonnées sur les pixels. Les durées d'animation sont arrondies au dixième de seconde."
+  },
+  "format": {
+    "largeur": 1080,
+    "hauteur": 1920,
+    "fps": 30
+  },
+  "couleurs": {
+    "brun": "#a66932",
+    "brunContour": "#4a3427",
+    "sable": "#f2e0ca",
+    "creme": "#f5f0e4",
+    "accentTurquoise": "#58dce0",
+    "turquoiseMarque": "#29bfd4",
+    "blanc": "#ffffff",
+    "noir": "#000000",
+    "notes": "Le brun du titre (#a66932) et le turquoise (#58dce0) viennent des pixels de HV 1. Le contour brun foncé (#4a3427) vient de HV 2 : il remplace le noir pur."
+  },
+  "titre": {
+    "origine": "HV 1",
+    "police": "Playfair Display",
+    "graisse": 900,
+    "casse": "majuscules",
+    "ligne1": {
+      "couleur": "#a66932",
+      "taille_px": 46,
+      "graisse": 900
+    },
+    "ligne2": "La ligne 2 de tous les titres est en gras (900), comme la ligne 1.",
+    "fond": {
+      "couleur": "rgba(255,255,255,0.88)",
+      "rayon_px": 26,
+      "ombre": "0 12px 34px rgba(0,0,0,0.28)",
+      "marge_interne_px": "24 58",
+      "opacite": "Toujours légèrement transparent (88 %), jamais opaque.",
+      "largeur": "Ajustée au texte (pas de largeur fixe) : environ 58 px d'espace de chaque côté, la moitié de l'ancien espace. Jamais de grand vide sur les côtés."
+    },
+    "animation": {
+      "entree": "aucune : le titre est déjà visible dès la toute première image",
+      "sortie": "coupe presque nette (0,08 s) exactement à la fin du riser",
+      "duree": "de la première image jusqu'à la fin du riser (0,2 s au plus après le dernier mot de la première phrase)"
+    },
+    "emplacement": "Quand il y a de la place entre le haut (zone interdite jusqu'à 217 px) et les visages, le titre est descendu vers le milieu de cet espace (environ 55 % du jeu disponible), jamais collé en haut. Aucun chevauchement avec un visage.",
+    "riser": {
+      "regle": "Riser.mp3 (vrai son de la cliente) : sa fin audible tombe au plus 0,12 s après le dernier mot de la première phrase (ex. « servir » finit à 3,43 s, le riser et le titre finissent à 3,55 s). Le titre disparaît exactement quand le Riser s'estompe. Le Souffle (basses) joue avant, dès 0:00.",
+      "source": "HV 1 : riser court d'environ 3 s vers 0:04, qui finit avec la disparition du titre (vers 5,9 s, suivi d'un grave impact)",
+      "fichier": "sons/riser.mp3"
+    },
+    "alignement": "Toujours centré. Ligne 1 en or (#a66932) en gras (900), ligne 2 en noir en gras (900). Carte blanche à 88 % d'opacité, jamais opaque. Texte long : la carte se réduit automatiquement (largeur maximale 940 px), toujours deux lignes.",
+    "largeurMax_px": 940,
+    "storyboard": "Le storyboard montre le titre exactement comme dans la vidéo (fond 88 %, centré, gras, couleurs)."
+  },
+  "sousTitres": {
+    "origine": "Police et rythme de HV 1, contour de HV 2",
+    "police": "Poppins",
+    "graisse": 800,
+    "taille_px": 62,
+    "couleur": "#ffffff",
+    "contour": {
+      "couleur": "#4a3427",
+      "epaisseur_px": 4,
+      "note": "Brun foncé, jamais noir (HV 2). Fin et subtil : 4 px."
+    },
+    "accent": {
+      "couleur": "#58dce0",
+      "regle": "Les mots importants (verbes clés, idées fortes) passent en turquoise.",
+      "bruitage": "Aucun effet sonore sur les mots turquoise : seul le pop visuel (échelle) est gardé."
+    },
+    "motsParLigne": "Une seule ligne, 3 mots au maximum et 17 caractères au maximum (jamais plus large que 620 px). EXCEPTION : la cohérence de la phrase prime sur la règle des yeux qui ne bougent pas. On peut aller à 4 mots (toujours 17 caractères au plus) pour ne jamais séparer un mot clé de son début de phrase (ex. « Ce qui a changé » reste ensemble).",
+    "animation": "Le bloc de 3 mots apparaît d'un coup, comme HV 2. Seuls les mots turquoise poppent (échelle 0,6 à 1 en 0,22 s), comme HV 1. Un mot turquoise long se met seul dans son bloc (ex. « aussi mon » puis « savoir-faire »).",
+    "emplacement": "Toujours à la même hauteur dans toute la vidéo (centre à 64,6 % de la hauteur, entre 52 % et 72 %), centré à gauche de 82 % de la largeur. Ne change que si les visages se déplacent.",
+    "coupes": "Un bloc ne traverse jamais une coupe. Un mot turquoise ne doit jamais se retrouver seul dans une autre phrase que celle à laquelle il appartient : la cohérence de la phrase prime.",
+    "verbesPronominaux": "Un verbe pronominal s'écrit toujours d'un seul bloc, sur la même ligne (« me servir », « te permettre », « se tromper »). Quand un des deux mots est turquoise, les deux le sont automatiquement et poppent ensemble au même moment.",
+    "remplacements": "« Faque » et « Fait que » s'écrivent TOUJOURS « Donc » dans les sous-titres (tous les styles, actuels et futurs).",
+    "fluidite": "La fluidité de lecture prime toujours : pas de virgule qui coupe le rythme (ex. « fatigant ça » sans virgule). Une phrase qui continue se termine par « ... » (ex. « Puis d'arrêter... », « Mais c'est comme si... ») et le mot suivant prend une majuscule (« Ça m'a permis », « Comme j'arrivais pas »).",
+    "coherence": "La cohérence de la phrase prime sur la règle des 3 mots / 17 caractères : « Mais c'est comme si... », « Comme j'arrivais pas » et « ce que je faisais » restent chacun en un seul bloc. Un groupe de mots complet (ex. « ce que je faisais ») ne se coupe pas pour finir le bloc précédent (« à expliquer » finit seul). Un mot turquoise ne passe jamais après les mots qui le suivent dans la phrase : « position, » reste seul sur sa ligne, puis « dans ma posture » seul sur la ligne suivante, « posture » en turquoise qui pop.",
+    "majuscule": "Une nouvelle phrase commence par une majuscule, même après une coupe de montage (ex. « Puis d'arrêter... » puis « Ça m'a permis »).",
+    "corrections_lecture": "« Non c'est ça. » (sans virgule, point final), « C'est remettre » puis « la business au » : le mot « la » passe au bloc suivant.",
+    "studioHV": "« studio HV » (sous-titres, storyboard, interface) : toujours sur la même ligne, « studio » en minuscule et « HV » en majuscules, tout en blanc, sans pop. Exception « Chaîne MVT » (demande d'Ingrid, cette vidéo seulement) : « HV » en turquoise #29bfd4 dans les sous-titres.",
+    "censure": "Les mots vulgaires sont censurés par un astérisque à la place d'une lettre (« cou*lles »), pour les algorithmes. La voix reste intacte.",
+    "sur_la_bouche": "Quand les sous-titres tombent sur la bouche, ils descendent pour ce plan seulement, sous le menton si possible (centre jusqu'à 1445 px, 75 %), sans jamais dépasser 1498 px.",
+    "continuite": "Un bloc reste affiché jusqu'au suivant quand l'écart est de moins de 0,45 s : jamais de trou dans un plan.",
+    "hauteur_menton": "Hauteur FIXE pour toute la vidéo : centre à 1435 px (choix d'Ingrid). Emoji dessous : centre à 1550 px, 140 px.",
+    "ponctuation": "« ! », « ? » et « ... » : blancs, collés au mot précédent, affichés APRÈS lui (0,2 s après le début du pop du mot turquoise).",
+    "synchro_mots": "Début et fin des mots recalés sur les silences réels.",
+    "contigus": "Aucun espace entre deux sous-titres : un bloc reste affiché jusqu'au début du suivant (sauf coupure de montage, Motion plein écran ou silence de plus de 1,2 s). Chaque bloc apparaît 0,18 s AVANT le mot (jamais en retard), sans jamais passer avant une vraie coupe de montage.",
+    "majuscules_minuscules": "Un sous-titre qui continue la phrase d'un bloc précédent commence par une minuscule (« pour te montrer », « faut savoir »); « Studio dans lequel » garde sa majuscule à la demande d'Ingrid."
+  },
+  "puce": {
+    "origine": "HV 1 (puce « RÉGLAGE 1 : TON RYTHME ») et HV 2 (« HAUTE VISIBILITÉ · 3 MOIS »)",
+    "forme": "Pastille crème #f5f0e4, coins entièrement arrondis, point turquoise à gauche",
+    "texte": {
+      "police": "Poppins",
+      "graisse": 700,
+      "taille_px": 24,
+      "couleur": "#a66932",
+      "casse": "majuscules",
+      "espacement": "0,07 em"
+    },
+    "role": "Rappelle le sujet de la section, juste au-dessus des sous-titres, du début à la fin de la section.",
+    "animation": "fondu et rebond léger en 0,28 s",
+    "emplacement": "Toujours à la même hauteur (au moins 25 px sous le menton le plus bas), juste au-dessus des sous-titres."
+  },
+  "carteSection": {
+    "origine": "HV 1 (RÉGLAGE 1 à 5, REAL TALK)",
+    "fond": "noir plein écran, coupe nette à l'entrée et à la sortie",
+    "ligne1": {
+      "police": "Poppins",
+      "graisse": 800,
+      "taille_px": 128,
+      "style": "contour turquoise #58dce0 de 5 px, intérieur transparent, majuscules",
+      "vitesse": "1 lettre toutes les 2 images (15 par seconde)",
+      "rapetisse": "Si la ligne 1 est longue, sa taille diminue (128 px x min(1, 11 / nombre de lettres)) pour rester dans l'écran."
+    },
+    "ligne2": {
+      "police": "Poppins",
+      "graisse": 800,
+      "taille_px": 52,
+      "couleur": "#f5f0e4",
+      "casse": "majuscules",
+      "espacement": "0,14 em"
+    },
+    "animation": "Machine à écrire : les lettres de la ligne 1 apparaissent UNE À LA FOIS, de gauche à droite, à raison d'une lettre toutes les 2 images (15 par seconde), jamais deux ou trois en même temps; chaque lettre garde sa place (le texte ne se recentre pas pendant la frappe). La ligne 2 apparaît d'un coup après la ligne 1. Son : vraie frappe Ordinateur.mp3 seulement pendant l'écriture de la ligne 1. Animation réutilisable : commande /machineaecrire.",
+    "duree": "Ligne 1 écrite, ligne 2 en bloc, puis environ 1 s de lecture (HV 1 : 2,2 s au total)",
+    "frequence": "une carte au changement de section (toutes les 12 à 25 s dans HV 1)"
+  },
+  "cartesInfo": {
+    "origine": "HV 1 (jauge, courbe, barres, liste de notes, signet) et HV 2 (cartes crème)",
+    "forme": "Carte blanche, coins 30 px, ombre douce, petit titre en majuscules brunes (Poppins 800, 19 px, espacement 0,14 em)",
+    "contenu": "Une seule idée visuelle par carte : liste cochée, barres de progression, jauge à aiguille, courbe, signet, classement",
+    "palette": [
+      "#a66932",
+      "#58dce0",
+      "#e0c9a8",
+      "#1d1d1d"
+    ],
+    "animation": {
+      "entree": "montée de 46 px avec rebond et fondu en 0,38 s; l'aiguille, les barres et les coches s'animent ensuite",
+      "sortie": "fondu de 0,26 s"
+    },
+    "duree": "La carte disparaît dès que l'idée est dite et que le sujet change (courbe : environ 0,6 s après le mot clé). Pas besoin de la laisser 3 à 4 s.",
+    "emplacement": "Haut libre, même position pour toutes les cartes (250 px), seulement abaissées si les visages le permettent.",
+    "regle": "Les cartes sont toujours droites, jamais inclinées, et restent à la même place. Le contenu illustre exactement ce qui est dit (ex. « mon expertise, aucun doute » : courbe qui monte, pas de ligne « doute »).",
+    "bruitage": "Courbe qui monte : sharp-bass-riser qui se termine quand la ligne arrive au bout, puis clean-ding. Jauge : clean-ding à l'arrivée de l'aiguille. Apparition de chaque carte : tiny-bubble-pop.",
+    "synchronisation": "Chaque élément de Motion Design (courbe, cercle coché, pastille, aiguille) est synchronisé avec ce qui est dit. La vitesse d'une courbe est réglée sur la durée de la phrase : le point turquoise arrive au bout exactement sur le mot clé (ex. le « ça » de « ça prend ça »). Les cercles se cochent au moment où chaque mot est dit.",
+    "courbe": "Axe X avec un libellé en majuscules de la même taille que le titre de la carte (ex. ANNÉES D'EXPÉRIENCE), écrit en bas à droite, sous le bout de la ligne. Marges généreuses pour que le graphique respire.",
+    "courbe_resultats": "Quand la cliente aspire à des résultats : courbe qui monte en diagonale, axe Y « Résultats », axe X « Temps », Cloche quand la ligne arrive au bout."
+  },
+  "autocollants": {
+    "remplace_par": "emojis animés",
+    "note": "Les autocollants inclinés sont retirés (le Motion Design doit être droit)."
+  },
+  "autresElementsObserves": {
+    "zonePointillee": "HV 1 à 44 s : cadre turquoise en pointillés avec étiquette (« LA ZONE DES MAINS ») pour désigner une zone de l'image",
+    "photoInsert": "HV 1 à 32 s et HV 2 à 6 s : petit visuel ou plan d'illustration en cartouche arrondi",
+    "classement": "HV 1 de 88 à 96 s : carte de notes avec une ligne mise en évidence en jaune pâle"
+  },
+  "rythme": {
+    "cadrages": "Alternance plan large, plan moyen et gros plans; une coupe environ toutes les 4 à 6 s; les zooms sont rares et seulement utiles (voir zoom).",
+    "plans": "2 à 4 s en face caméra",
+    "titre": "Visible dès la première image, jusqu'à environ 4 s",
+    "sections": "Carte de section noire à chaque changement d'idée, puis puce du sujet sous les sous-titres"
+  },
+  "bruitages": {
+    "regle": "UNIQUEMENT les vrais effets sonores de la cliente (dossier 4. Ressources, copiés dans .claude/skills/studiohv/motion/sons/). Ne jamais synthétiser ni générer un son. Toujours entendus mais jamais plus forts que la voix.",
+    "source": "Fichiers réels d'Ingrid (4. Ressources) : Souffle, Riser, Pop, Cloche, Carillon, Ordinateur, ON continue, et Woosh (seul son tiré de la banque ChatCut, enregistré en .mp3 dans 4. Ressources à sa demande parce qu'elle n'avait pas de woosh). Jamais de son synthétisé.",
+    "niveaux": "Voir audio : crêtes par son, fondus de 0,05 s, voix naturelle.",
+    "limiteParMotion": "Maximum 2 effets sonores par Motion Design, idéalement 1. Liste à cercles cochés : aucun son à l'apparition de la carte, un Pop à chaque cercle coché. Courbe : la Cloche quand le point turquoise arrive en haut. Jauge ou aiguille : UN seul son, le Pop quand la carte apparaît; AUCUN son quand l'aiguille bouge. Motion plein écran : Woosh pendant le glissement de la pastille puis Carillon à son arrivée. Jamais deux effets au même moment. Les puces n'ont aucun son.",
+    "synchronisation": "Chaque son est synchronisé à la milliseconde sur le mouvement qu'il accompagne : le whoosh couvre le glissement de la pastille (son audible du début à la fin du glissement), le pop tombe à l'arrivée, l'emoji a son pop à l'apparition. Aucun son ne joue sans mouvement correspondant. Avant le storyboard et l'aperçu, Erika visionne la vidéo montée et vérifie chaque son.",
+    "souffle": "Chaque vidéo Style HV commence avec le son Souffle (basses) PRÉCISÉMENT à 0:00 (le silence du début du fichier est sauté pour qu'il s'entende dès la première image), un peu plus fort que les autres effets. Le Riser vient ensuite, vers 3 s.",
+    "frappe": "Ordinateur.mp3 pendant l'écriture de la ligne 1 de la carte de section, arrêté net quand le texte est complet",
+    "emoji": "AUCUN son quand un emoji apparaît (le pop des emoji est supprimé pour tous les styles).",
+    "plein_ecran": "Woosh pendant le glissement de la pastille, puis Carillon à son arrivée (2 sons au maximum, synchronisés).",
+    "limite": "Les sons viennent tous des fichiers de la cliente; on ne les remplace par rien d'autre.",
+    "roles": {
+      "souffle": "Souffle.mp3 à 0:00 précisément",
+      "riser": "Riser.mp3 : finit au plus 0,12 s après le dernier mot de la première phrase; le titre disparaît quand le Riser s'estompe",
+      "pop": "Pop.mp3 : cercles cochés et apparition de la carte aiguille (jamais pour un emoji)",
+      "courbe": "Cloche.mp3 (niveau -20 dBFS, plus présent) : dès que le point turquoise arrive en haut",
+      "pastille": "Woosh.mp3 : pendant le glissement de la pastille (commence 0,24 s avant le mot), puis Carillon.mp3 synchronisé sur son arrivée",
+      "frappe": "Ordinateur.mp3 : écriture de la ligne 1 de la carte de section",
+      "outro": "Carillon.mp3 : joué environ 0,15 s avant le fondu de l'Outro (doux); plus de ON continue"
+    },
+    "souffle_note": "Le fichier Souffle d'Ingrid contient 95 % de son sous 60 Hz (sous-graves) : il ne s'entend que sur de bons écouteurs ou un caisson de graves, pas sur les haut-parleurs d'un ordinateur portable ou d'un téléphone.",
+    "clic": "clic.mp3 : SEUL son synthétisé du studio, créé à la demande explicite d'Ingrid (21 nov. 2026) pour « Chaîne MVT » faute de vrai clic dans ses effets. À remplacer par un vrai clic d'Ingrid dès qu'elle en dépose un dans 4. Ressources. Joué quand le curseur clique sur le lien (bulle de commentaire).",
+    "minuteur": "minuteur.mp3 (vrai son d'Ingrid, 4. Ressources/Minuteur.MP3) : tic-tac pendant l'accélération de l'horloge (journée qui passe)."
+  },
+  "apercu": {
+    "titre": {
+      "couleur1": "#a66932",
+      "couleur2": "#000000"
+    }
+  },
+  "emojis": {
+    "origine": "HV 2 (visage animé sous les sous-titres)",
+    "source_images": "Emojis animés de Google (Noto Emoji Animé), fichiers .webp dans .claude/skills/studiohv/motion/emojis/ (https://googlefonts.github.io/noto-emoji-animation/, licence CC-BY 4.0). Même style que HV 2 (visage rond, jaune, animé).",
+    "regle": "2 ou 3 par vidéo par défaut, mais la cliente peut en demander pour tout moment d'émotion (visage fou, qui vomit, épuisé, souriant avec des coeurs). Pas d'emoji de doute pour une aspiration : préférer une courbe de résultats.",
+    "taille_px": 140,
+    "emplacement": "Sous les sous-titres : centre à 1550 px (peut dépasser un peu la zone sûre, accepté par Ingrid).",
+    "animation": "L'emoji animé démarre à son apparition (l'animation recommence à chaque fois), avec un petit rebond d'entrée (échelle 0,3 à 1) et une sortie par réduction en 0,2 s.",
+    "duree": "1,5 à 2 s",
+    "bruitage": "tiny-bubble-pop (pop) joué exactement à l'apparition de l'emoji"
+  },
+  "motionPleinEcran": {
+    "quand": "Pour une idée forte ou une phrase clé (ex. « remettre la business au centre »).",
+    "fond": "4. Ressources/Background Motion Design.png",
+    "regle": "Les sous-titres, puces et cartes disparaissent. L'animation illustre exactement ce qui est dit : ici cercles concentriques qui se dessinent, pastille BUSINESS qui glisse jusqu'au centre au mot « centre », puis la fin de la phrase.",
+    "entree": "fondu de 0,3 s",
+    "sortie": "fondu enchaîné avec l'Outro",
+    "titre": "« La business au centre » (ancien texte « Remettre la business au centre » remplacé)",
+    "bruitage": "Mouvements : deep-short-whoosh à l'entrée des cercles, airy-short-whoosh pendant le glissement de la pastille, tiny-bubble-pop et clean-ding très doux à son arrivée. Tout mouvement important a un effet sonore cohérent.",
+    "sur_mesure": {
+      "regle": "Au-delà des cercles et de la pastille, Erika dessine un Motion plein écran qui illustre exactement la phrase : fond Background Motion Design, sous-titres cachés, au plus 2 sons (Woosh puis Pop ou Carillon), titre en haut dans le style des Motion.",
+      "horloge": "Horloge de 9 h à 18 h (heure écrite), aiguille des minutes qui fait seulement 2 tours (pas des dizaines), ciel blanc le jour puis orangé pâle le soir, soleil avec ses rayons, visage du sourire à l'énervement. Sons : Minuteur (tic-tac, bien audible à -12 dBFS) pendant l'accélération, Cloche à 18 h sur « journée ».",
+      "commentaire": "Bulle de commentaire (texte sans gras) avec le lien donné par la cliente; un curseur de souris glisse jusqu'au lien et clique au mot « commentaire » (Pop à l'apparition de la bulle, Clic au clic). Le doigt dessiné a été abandonné (il ne rendait pas bien).",
+      "flamme": "Flamme « MOTIVATION » dont la taille suit le pourcentage (100 % à 0 %) pendant « perdre toute notre motivation », puis un téléphone avec une personne qui s'enregistre (REC) glisse au centre, 0,1 s avant « téléphone » (Woosh pendant le glissement, Pop quand la flamme est éteinte). Le Motion commence juste après le sous-titre précédent."
+    },
+    "fondu_sortie": "Aucun fondu d'entrée ni de sortie : coupure nette des deux côtés. La pastille des cercles part 0,1 s après l'apparition et arrive sur le mot (Woosh calé dessus)."
+  },
+  "outro": {
+    "fichier": "4. Ressources/Outro.png",
+    "regle": "Fin de toutes les vidéos : l'image de 4. Ressources/Outro.png (ou l'Outro propre à la vidéo, ex. Outro Coulisses MVT) lue telle quelle, fondu enchaîné de 0,6 s sur la dernière image. Le son est le Carillon (sons/carillon.mp3), doux, joué environ 0,15 s AVANT la transition. L'Outro dure environ 3 s. Plus de « ON continue » (décision d'Ingrid, 21 nov. 2026)."
+  },
+  "couleursVideo": {
+    "regle": "Les réglages de couleur de la vidéo (teinte, saturation, luminosité, contraste, chaleur) sont dans la page d'aperçu animé, jamais dans le Brand Kit. Trois filtres de départ (Naturel, Éclat & Lumière, Chaud & Cinéma) et les filtres enregistrés par la cliente.",
+    "enregistrer": "Le bouton « Enregistrer ce filtre » copie les réglages; Erika les range dans 1. BrandKit/filtre-<nom>.json et ils apparaissent à chaque prochain montage.",
+    "ffmpeg": "Chaque filtre contient la chaîne FFmpeg équivalente (hue, eq, colorchannelmixer) utilisée à l'export.",
+    "boutons": "Les boutons de filtre (Naturel, Éclat & Lumière, Chaud & Cinéma et filtres enregistrés) sont des contours; le filtre choisi se remplit en beige (sable) pour montrer l'option prise. Le nom du filtre choisi est ajouté aux remarques copiées."
+  },
+  "audio": {
+    "regle": "Niveaux sonores du Style HV, fixes. Ils ne changent pas d'une vidéo à l'autre (même moteur, mêmes valeurs).",
+    "voix": "Voix naturelle : aucune compression ni normalisation forcée (on garde le son d'origine). Monter la voix à -14 LUFS écrasait la dynamique et amplifiait le vent et les bruits de fond : retiré.",
+    "niveaux_crete_dbfs": {
+      "souffle": -6,
+      "riser": -20,
+      "pop": -23,
+      "cloche": -20,
+      "carillon": -24,
+      "woosh": -25,
+      "ordinateur": -25,
+      "on-continue": -20,
+      "clic": -14,
+      "minuteur": -12
+    },
+    "niveaux_note": "Crête de chaque vrai son (fichiers de 4. Ressources copiés dans motion/sons), mesurée avec FFmpeg. Toujours audibles mais nettement sous la voix (crête de la voix : environ -4 dB). Fondu d'entrée et de sortie de 0,05 s. Le début réel de chaque son est mesuré pour que son attaque tombe exactement sur le mouvement.",
+    "fondus_s": 0.05,
+    "musique": "Musique de fond (s'il y en a) : réglée à -28 dB, soit environ 15 % du volume de la voix.",
+    "outil": ".claude/skills/studiohv/motion/exporter.py (l'aperçu et l'export utilisent exactement les mêmes niveaux).",
+    "verification": "Mesurer avec FFmpeg (volumedetect) la crête des effets et vérifier à l'image près la synchronisation. Ne jamais écraser la voix d'origine.",
+    "demarrage": "Chaque son démarre à (moment du mouvement - son début réel) : un son dont l'attaque arrive après le début du fichier (pop, cloche, carillon, riser) est lancé AVANT le mouvement pour que l'attaque tombe pile dessus. Un son ne doit jamais être coupé au début."
+  },
+  "personnalisation": {
+    "couleursCliente": "Si 1. BrandKit/brandkit.json existe avec d'autres couleurs que celles de HV, les couleurs du Style HV (brun, contour, turquoise, crème, sable) sont remplacées par celles de la cliente avec .claude/skills/studiohv/motion/palette.py. Correspondance : principale = brun, secondaire = sable et crème, accent = turquoise.",
+    "modificationsCliente": "Une cliente peut demander par écrit de modifier SON Style HV. Erika modifie alors la copie de cette cliente et note la modification dans 1. BrandKit/style-hv-perso.md; elle la réapplique après chaque mise à jour. Aucun effet sur le modèle officiel ni sur les autres clientes."
+  },
+  "gele": "Style HV figé : ses valeurs ne changent que sur demande écrite d'Ingrid (modèle officiel) ou de la cliente (sa propre copie seulement). Chaque vidéo Style HV reçoit exactement les mêmes réglages.",
+  "interface": {
+    "regle": "Page d'aperçu (.claude/studio/apercu-motion.html) : bandeau doré figé en haut (BIENVENUE DANS LE STUDIO HV / Voici l'aperçu animé de ta vidéo éditée), « Les moments clés du montage », « Tes corrections » avec micro pour dicter, « Copier mes corrections », photo d'Erika à droite avec la légende ERIKA / Ta monteuse vidéo HV, boutons de filtre en contour qui se remplissent en beige, bouton « Exporter ma vidéo » : il copie la demande « EXPORTE MA VIDÉO : ... » que la cliente colle dans le chat (c'est sa demande explicite d'export); Erika exporte alors dans 6. Publication/ et la page, qui surveille ce dossier, affiche en bas, en turquoise : « Yasss! Ta vidéo est prête à être publiée. Regarde dans « Publication ». » Le bouton « Valider le Style HV » est retiré (la cliente écrit elle-même « Je valide le style » dans le chat). Bouton de lecture : « PLAY » (puis « PAUSE »). Section « Couleurs ciblées » (TSL) sous les réglages de couleur : 8 pastilles (rouge, orange, jaune, vert, bleu ciel, bleu foncé, mauve, rose) et, dessous, 3 curseurs Teinte, Saturation, Luminosité (-100 à +100) liés à la pastille choisie : seules les zones de cette couleur changent. Même calcul dans la page (WebGL) et à l'export (table de couleurs 3D créée par exporter.py avec --tsl). Titre de section : « Les grandes lignes du montage ». Colonne vidéo à gauche collée en haut (sticky) et dimensionnée pour rester visible avec les sections Couleurs de la vidéo, Tes corrections et Exporter; cadre de cellulaire (mockup), bouton plein écran en bas à droite de la vidéo. Les curseurs des couleurs ciblées sont brun #a66932. Les corrections copiées contiennent aussi le filtre lumière, les couleurs ciblées et le volume des bruitages. Section « Couleur sélectionnée » : aucune couleur choisie au départ, curseurs bruns #a66932; une fois une pastille choisie, les curseurs Teinte, Saturation et Luminosité prennent sa couleur. Transfert des réglages : le texte « EXPORTE MA VIDÉO » contient TOUJOURS le filtre lumière, les couleurs sélectionnées (TSL) et le volume des bruitages; Erika l'exporte avec --filtre, --tsl et --volume. Le bouton « Copier mes corrections » copie les corrections avec les mêmes réglages. La page confirme ce qui a été copié et garde les réglages dans le navigateur (ils survivent à un rechargement). Légende d'Erika : ERIKA / Monteuse vidéo / Ta partenaire de feu HV (3e ligne en italique, même police et taille que la 2e).",
+    "bandeau": "Messages du bandeau turquoise du bas : texte normal (sans gras), le bandeau clignote 3 fois pendant 3 secondes à chaque message."
+  },
+  "synchro_voix_levres": {
+    "regle": "La voix doit toujours correspondre aux mouvements des lèvres. L'image et la voix de chaque coupe partent de la MÊME image de la source sur la grille de 30 i/s (jamais d'arrondi qui s'accumule d'une coupe à l'autre : la dérive pouvait atteindre 0,05 s).",
+    "verification": "Après avoir monté la vidéo de base, comparer (corrélation audio) la voix de chaque coupe à celle de la source : le décalage doit rester sous 1 image (33 ms). Mesuré sur cette vidéo : environ -5 ms sur toutes les coupes.",
+    "pre_roll": "Le J-Cut (voix qui démarre jusqu'à 0,15 s avant l'image) ne décale jamais la voix d'une coupe par rapport à ses lèvres : seul le début de la phrase suivante arrive un peu plus tôt."
+  },
+  "zoom": {
+    "regle": "Les zooms sont RARES et ne servent qu'à ce qui apporte de la valeur (accent sur une idée, changement de sujet). Aucun zoom décoratif : entre deux zooms voulus, le cadrage ne bouge pas. Tout zoom avant ou arrière est très doux : 1,2 s (36 images) avec une courbe d'accélération et de décélération très douce (smootherstep), indépendant des coupes (la caméra glisse même par-dessus une coupe). Un zoom avant sur le titre FINIT exactement quand le riser se termine (sur le dernier mot de la première phrase).",
+    "duree_images": 36,
+    "courbe": "smootherstep : p^3 (10 - 15p + 6p^2)",
+    "frequence": "au plus un zoom toutes les 6 à 8 secondes en moyenne, jamais deux zooms qui se chevauchent",
+    "ffmpeg": "après la concaténation des plans : scale=w='1080*Z':h='1920*Z':eval=frame puis crop='X*Z':'Y*Z', où Z, X, Y = valeur de départ + somme des écarts × courbe de chaque zoom",
+    "s_applique_a": "tous les styles actuels et futurs, y compris le Style HV",
+    "zooms_de_hv_proximite": "0:02,35 à 3,55 avant (finit sur « servir »), 6,63 arrière, 19,46 avant, 23,37 arrière, 26,18 avant, 28,6 avant"
+  },
+  "mise": {
+    "hauteur_maximale": "Le haut de l'arrière-plan blanc du titre (mise.hautMax dans la page, en pixels depuis le haut du plan 1080x1920) est la hauteur la plus haute permise pour les titres et textes du Motion plein écran, les emoji, les puces et les sous-titres : rien de tout ça ne monte plus haut. EXCEPTION imposée par la règle des visages : les cartes info (liste, courbe, jauge) restent à 250 px du haut, car plus bas elles couvriraient les visages des plans moyens. Le visage prime toujours sur la hauteur.",
+    "sous_titres": "Sous-titres à 64,6 % de la hauteur (sous le menton), donc déjà sous cette ligne."
+  },
+  "controle_export": {
+    "regle": "Avant tout export, exporter.py vérifie que la page de rendu remplit exactement le plan 1080x1920 à partir du coin (0, 0) et que le Motion plein écran couvre les 4 coins (pixels opaques). Sinon l'export est annulé. Cause du bogue de la V1 : la colonne vidéo collée (sticky) de l'interface décalait de 96 px les animations capturées. Les règles d'interface (sticky, cadre de cellulaire, bordures) ne doivent JAMAIS s'appliquer au mode rendu (body.rendu).",
+    "s_applique_a": "tous les styles actuels et futurs",
+    "son": "L'audio est mixé à part (mix.wav) puis ajouté à la vidéo, pour qu'un filtre vidéo lourd ne puisse jamais faire perdre ou décaler du son (bogue de la V2 : « ON conti-nue » au lieu de « ON con-ti-nue »). Après l'export, exporter.py compare l'audio du fichier final au mixage prévu (champ controle_son : OK ou PROBLEME). Erika ne livre jamais un fichier dont controle_son n'est pas OK."
+  },
+  "storyboard": {
+    "page1": "Toujours une page de directives principales.",
+    "plans_par_page": 2,
+    "image": "Vrai rendu du plan (titre, sous-titres, emoji, Motion inclus).",
+    "numeros": "Les numéros de plan ne changent pas entre deux versions du storyboard."
+  }
+}

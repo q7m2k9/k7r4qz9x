@@ -1,0 +1,108 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Révision - Studio HV</title>
+<style>
+:root{--brun:#a66932;--sable:#f2e0ca;--creme:#f5f0e4;--turq:#0097b2;--turq2:#29bfd4;--bord:#f3eadc}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,'Segoe UI',sans-serif;color:#000;background:linear-gradient(160deg,var(--creme),var(--sable));min-height:100vh}
+header{padding:20px 5vw 4px}
+h1{margin:0;font-size:1.6rem;color:var(--brun)}
+header p{margin:4px 0 0;opacity:.8}
+main{display:grid;grid-template-columns:minmax(0,420px) minmax(0,1fr);gap:26px;padding:12px 5vw 50px;align-items:start}
+@media(max-width:850px){main{grid-template-columns:1fr}}
+section{background:#fff;border-radius:20px;padding:18px 20px;margin-bottom:18px;box-shadow:0 6px 22px rgba(120,80,30,.12)}
+h2{margin:0 0 10px;font-size:1.05rem;color:var(--brun)}
+.vwrap{aspect-ratio:9/16;width:min(100%,calc(72vh * 9 / 16));margin:0 auto;border-radius:14px;overflow:hidden;background:#000}
+video{width:100%;height:100%;object-fit:contain;background:#000;display:block;transition:filter .25s}
+.time{font-variant-numeric:tabular-nums;font-weight:700;color:var(--turq);margin:8px 0}
+button{font:inherit;cursor:pointer}
+.btn{background:var(--brun);color:#fff;border:none;border-radius:999px;padding:11px 20px;font-weight:700}
+.btn:hover{background:var(--turq)}
+.btn.alt{background:#fff;color:var(--turq);border:2px solid var(--turq)}
+.btn.alt:hover{background:var(--turq);color:#fff}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:10px}
+.filters button{border:2px solid var(--bord);background:#fff;border-radius:999px;padding:9px 16px;font-weight:700}
+.filters button.on{border-color:var(--turq);color:var(--turq)}
+.note{border:2px solid var(--bord);border-radius:14px;padding:10px 12px;margin-bottom:10px;display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:start}
+.note .t{background:var(--turq);color:#fff;border-radius:8px;padding:4px 8px;font-weight:700;font-variant-numeric:tabular-nums;cursor:pointer}
+.note textarea{width:100%;min-height:54px;border:1.5px solid var(--bord);border-radius:10px;padding:8px;font:inherit;resize:vertical}
+.note .x{background:none;border:none;color:#a33;font-size:1.1rem}
+.empty{opacity:.65;font-size:.9rem}
+#msg{font-weight:700;color:var(--turq)}
+small{opacity:.7}
+</style>
+</head>
+<body>
+<header>
+  <h1>Révision de ta vidéo</h1>
+  <p id="titre"></p>
+</header>
+<main>
+  <div>
+    <section>
+      <div class="vwrap"><video id="v" src="__VIDEO__" controls playsinline></video></div>
+      <div class="time">Seconde : <span id="t">00:00</span></div>
+      <div class="row">
+        <button class="btn" id="add">Ajouter une note à cette seconde</button>
+      </div>
+    </section>
+    <section>
+      <h2>Filtre lumière</h2>
+      <div class="filters row" id="filters"></div>
+      <small>Aperçu approximatif. Erika applique le vrai filtre au montage.</small>
+    </section>
+  </div>
+  <div>
+    <section>
+      <h2>Mes corrections</h2>
+      <div id="notes"></div>
+      <div class="row">
+        <button class="btn" id="copy">Copier toutes mes corrections</button>
+        <button class="btn alt" id="ok">Je valide cette vidéo</button>
+        <span id="msg"></span>
+      </div>
+      <p><small>Après avoir copié, reviens dans Claude Code et colle le texte d'un seul coup.</small></p>
+    </section>
+  </div>
+</main>
+<script>
+const TITRE="__TITRE__";
+const FILTRES={"Aucun":"none","Naturel":"brightness(1.02) contrast(1.03)","Éclat & Lumière":"brightness(1.08) contrast(1.05) saturate(1.12)","Chaud & Cinéma":"sepia(.18) saturate(1.15) contrast(1.08) brightness(.98) hue-rotate(-6deg)"};
+const $=id=>document.getElementById(id);
+const v=$("v");let notes=[],filtre="Aucun";
+$("titre").textContent=TITRE;
+const fmt=s=>{s=Math.floor(s);const m=Math.floor(s/60);return String(m).padStart(2,"0")+":"+String(s%60).padStart(2,"0")};
+const KEY="hv-revision-"+TITRE;
+try{const k=JSON.parse(localStorage.getItem(KEY)||"null");if(k){notes=k.notes||[];filtre=k.filtre||"Aucun"}}catch(e){}
+function save(){try{localStorage.setItem(KEY,JSON.stringify({notes,filtre}))}catch(e){}}
+function say(t){$("msg").textContent=t;setTimeout(()=>{$("msg").textContent=""},4000)}
+function render(){
+ $("notes").innerHTML=notes.length?"":'<div class="empty">Aucune note pour l\'instant. Mets la vidéo en pause et clique sur « Ajouter une note à cette seconde ».</div>';
+ notes.forEach((n,i)=>{const d=document.createElement("div");d.className="note";
+  d.innerHTML=`<span class="t" title="Aller à cette seconde">${fmt(n.s)}</span><textarea placeholder="Ta remarque...">${n.txt}</textarea><button class="x" title="Supprimer">Supprimer</button>`;
+  d.querySelector(".t").onclick=()=>{v.currentTime=n.s;v.pause()};
+  d.querySelector("textarea").oninput=e=>{n.txt=e.target.value;save()};
+  d.querySelector(".x").onclick=()=>{notes.splice(i,1);save();render()};
+  $("notes").appendChild(d)});
+ $("filters").innerHTML="";Object.keys(FILTRES).forEach(k=>{const b=document.createElement("button");b.textContent=k;b.className=k===filtre?"on":"";
+  b.onclick=()=>{filtre=k;v.style.filter=FILTRES[k];save();render()};$("filters").appendChild(b)});
+ v.style.filter=FILTRES[filtre];
+}
+v.ontimeupdate=()=>{$("t").textContent=fmt(v.currentTime)};
+$("add").onclick=()=>{v.pause();notes.push({s:v.currentTime,txt:""});notes.sort((a,b)=>a.s-b.s);save();render();
+ const i=notes.findIndex(n=>Math.abs(n.s-v.currentTime)<.001);const ta=document.querySelectorAll(".note textarea")[i];if(ta)ta.focus()};
+function texte(valide){
+ const f=filtre==="Aucun"?"aucun filtre":"filtre "+filtre;
+ if(valide)return `Je valide la vidéo "${TITRE}" (${f}).`;
+ const l=notes.filter(n=>n.txt.trim()).map(n=>`- ${fmt(n.s)} : ${n.txt.trim()}`);
+ return `Corrections pour la vidéo "${TITRE}" (${f})\n`+(l.length?l.join("\n"):"- Aucune correction")+"\n"}
+async function copier(t,ok){try{await navigator.clipboard.writeText(t)}catch(e){const a=document.createElement("textarea");a.value=t;document.body.appendChild(a);a.select();document.execCommand("copy");a.remove()}say(ok)}
+$("copy").onclick=()=>copier(texte(false),"Copié ! Colle-le dans Claude Code.");
+$("ok").onclick=()=>copier(texte(true),"Copié ! Colle-le dans Claude Code pour valider.");
+render();
+</script>
+</body>
+</html>
